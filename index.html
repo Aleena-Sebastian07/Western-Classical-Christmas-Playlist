@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas, in Classical Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1a2e;      /* midnight blue, page background */
+  --dusk:#1a2542;       /* lighter blue, panels */
+  --frost:#e8eef7;      /* pale ice, main text */
+  --mist:#a9b6cc;       /* muted blue-grey, secondary text */
+  --gold:#d8b574;       /* candlelight gold, accents */
+  --garnet:#a04a62;     /* muted berry, small touches */
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{
+  margin:0;color:var(--frost);font-family:var(--sans);line-height:1.65;
+  background:radial-gradient(ellipse at 50% -10%,#26345c 0%,var(--night) 60%) fixed;
+  min-height:100vh;
+}
+header{
+  padding:72px 24px 56px;text-align:center;position:relative;
+}
+/* the memorable thing: a five-line music staff behind the title */
+header::before{
+  content:"";position:absolute;left:0;right:0;top:50%;height:56px;transform:translateY(-50%);
+  background:repeating-linear-gradient(to bottom,rgba(216,181,116,.35) 0 1px,transparent 1px 14px);
+  opacity:.7;pointer-events:none;
+}
+h1{
+  position:relative;display:inline-block;margin:0;padding:6px 28px;
+  font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;
+  background:var(--night);color:var(--gold);
+}
+.intro{max-width:600px;margin:28px auto 0;color:var(--mist);font-size:1.02rem;position:relative}
+main{max-width:720px;margin:0 auto;padding:0 20px 80px}
+details{
+  border-bottom:1px solid rgba(216,181,116,.18);
+}
+details:first-of-type{border-top:1px solid rgba(216,181,116,.18)}
+summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2rem 1fr auto;
+  align-items:baseline;gap:8px;padding:18px 6px;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover .t{color:var(--gold)}
+summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.n{font-family:var(--serif);font-size:1.15rem;color:var(--garnet);font-weight:600}
+.t{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.2;transition:color .2s}
+.by{display:block;font-family:var(--sans);font-size:.85rem;color:var(--mist);font-weight:400;margin-top:2px}
+summary::after{
+  content:"+";font-family:var(--serif);font-size:1.6rem;color:var(--gold);line-height:1;
+  transition:transform .25s;
+}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] .t{color:var(--gold)}
+.body{padding:2px 6px 26px 2.2rem}
+.body p{margin:14px 0 0;color:#d3dcec;max-width:62ch}
+.player{margin-top:6px;border-radius:10px;overflow:hidden}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.player audio{width:100%;display:block}
+.soon{margin:0;padding:12px 14px;border:1px dashed rgba(216,181,116,.4);border-radius:10px;color:var(--mist);font-size:.9rem}
+footer{text-align:center;color:var(--mist);font-size:.82rem;padding:0 20px 48px}
+@media (max-width:520px){summary{grid-template-columns:1.8rem 1fr auto}.body{padding-left:0}.t{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Christmas, in Classical Music</h1>
+  <p class="intro">Eighteen pieces, from famous carols to concert-hall works, each with a story behind it. Tap a title to read the background and press play.</p>
+</header>
+
+<main id="list">
+
+<!--
+  HOW TO ADD AUDIO to any piece:
+  YouTube:  data-yt="VIDEO_ID"   (the part after v= in the YouTube link)
+  File:     data-audio="audio/filename.mp3"   (upload the file to an "audio" folder in your repo)
+  Leave both empty and the piece shows "Audio coming soon".
+-->
+
+<details>
+  <summary><span class="n">1</span><span class="t">Hallelujah Chorus, from Messiah<span class="by">George Frideric Handel, 1741</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Messiah is an Easter-season work: it premiered in Dublin in April 1742 as a charity benefit. This chorus comes from Part II, which is about the Passion and Resurrection, while the Nativity music sits in Part I. Christmas performances came later. The story that King George II stood up during it first appears decades after the premiere, so treat it as legend. Handel wrote the whole oratorio in about 24 days.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">2</span><span class="t">O Come, All Ye Faithful (Adeste Fideles)<span class="by">Attributed to John Francis Wade, 1740s</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Wade was an English Catholic copyist who lived in exile in France, and his manuscripts are the earliest signed copies, though whether he actually composed it is debated. The musicologist Bennett Zon has suggested the Latin text worked as a Jacobite code, with "Bethlehem" standing for England and the "King of Angels" for Bonnie Prince Charlie. That is one scholarly theory, not settled history.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">3</span><span class="t">Carol of the Bells (Shchedryk)<span class="by">Mykola Leontovych, 1914 to 1921, English words by Peter Wilhousky, 1936</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>The four-note tune comes from a Ukrainian New Year chant about a swallow announcing a prosperous year. Leontovych kept reworking his choral arrangement until 1921, the year he was murdered by a Soviet secret-police agent. The Ukrainian Republic Chapel took it to Carnegie Hall in 1922, and Wilhousky's bell-themed English lyrics for NBC in 1936 turned a New Year song into a Christmas one.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">4</span><span class="t">Hark! The Herald Angels Sing<span class="by">Felix Mendelssohn, 1840, adapted by William Cummings, 1855</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Mendelssohn wrote the tune for a festival celebrating the invention of printing, and he said himself it would never suit sacred words. Cummings fitted it to Charles Wesley's hymn in 1855, years after Mendelssohn's death. Wesley's first line was actually "Hark how all the welkin rings"; George Whitefield changed it.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">5</span><span class="t">Joy to the World<span class="by">Isaac Watts, 1719, tune arranged by Lowell Mason, 1839</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Watts wrote the words as a paraphrase of Psalm 98 about Christ's reign, not as a birth carol, so the Christmas link came later. Mason credited the tune to Handel, but there is no evidence Handel wrote it. The opening does echo passages in Messiah, which probably explains the confusion.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">6</span><span class="t">Dance of the Sugar Plum Fairy, from The Nutcracker<span class="by">Pyotr Ilyich Tchaikovsky, 1892</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>The shimmering sound is a celesta, an instrument invented in Paris in 1886. Tchaikovsky had one sent to Russia and asked his publisher to keep it quiet so rival composers would not use it first. The ballet premiered on 18 December 1892 and was not a hit; its Christmas fame is largely a 20th-century American story.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">7</span><span class="t">Sleigh Ride<span class="by">Leroy Anderson, 1948</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Anderson began sketching it during a heat wave in 1946 and premiered it with the Boston Pops in May 1948, as a purely winter piece. Mitchell Parish added lyrics in 1950, and they never mention Christmas. It is light orchestral music, but it is now a fixture of the season.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">8</span><span class="t">Winter, from The Four Seasons<span class="by">Antonio Vivaldi, published 1725</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Sonnets printed alongside the score, with letters matching passages in the music, tell the soloist what to depict: chattering teeth, stamping feet, a warm fireside, slipping on ice. The slow movement's fireside melody is the part people remember. It is about winter rather than Christmas, so it earns its place for mood.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">9</span><span class="t">Silent Night<span class="by">Franz Gruber, 1818, words by Joseph Mohr, 1816</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Gruber wrote the tune for two voices and guitar in Oberndorf, Austria. The popular tale that mice had eaten the church organ is probably a myth. It was sung during the Christmas Truce of 1914, and UNESCO added it to its list of intangible cultural heritage in 2011.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">10</span><span class="t">O Holy Night (Minuit, chrétiens)<span class="by">Adolphe Adam, 1847</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>The French poem was written by Placide Cappeau, a wine merchant, at a parish priest's request. Cappeau later moved toward anti-clerical politics and the church criticised the piece. In America, the abolitionist John Sullivan Dwight translated it in 1855, and the line about breaking chains because the slave is our brother made it an anti-slavery anthem.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">11</span><span class="t">Christmas Concerto, Op. 6 No. 8<span class="by">Arcangelo Corelli, published 1714</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>The score is marked "made for the night of Christmas." It was published a year after Corelli's death and was probably played at Christmas gatherings in Rome. The closing Pastorale imitates shepherds' pipes, a lovely example of Christmas music with no words and no choir.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">12</span><span class="t">Christmas Oratorio, BWV 248<span class="by">Johann Sebastian Bach, 1734</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>It is six cantatas written to be performed across the Christmas season through Epiphany. Bach recycled music from secular works he had written to honour the Saxon royal family, so the opening chorus began as a birthday tribute to a queen-electress. Bach also uses the melody of a Passion chorale, hinting at what comes later in the story.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">13</span><span class="t">The Shepherds' Farewell, from L'enfance du Christ<span class="by">Hector Berlioz, 1850 to 1854</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Berlioz first passed this piece off as the work of an invented 17th-century composer, "Pierre Ducré," and critics praised its authenticity before he admitted the hoax. He later built it into a full oratorio about the infant Christ's flight into Egypt.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">14</span><span class="t">Es ist ein Ros' entsprungen (Lo, How a Rose E'er Blooming)<span class="by">Michael Praetorius, 1609, Johannes Brahms, 1896</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Praetorius's harmonisation of this German carol is among the oldest settings here. Brahms made an organ prelude of it among his last works, written in 1896, the year Clara Schumann died. The rose is Mary, and the flower that blooms from it is Christ.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">15</span><span class="t">Fantasia on Greensleeves<span class="by">Ralph Vaughan Williams, 1934</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>"Greensleeves" was registered in 1580 as a courtship ballad. The idea that Henry VIII wrote it has no evidence behind it. In 1865 William Dix's Christmas words "What Child Is This?" were set to it, and Vaughan Williams later turned the tune into a concert piece for strings and harp.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">16</span><span class="t">In the Bleak Midwinter<span class="by">Gustav Holst, 1906, words by Christina Rossetti</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Holst wrote the tune, called "Cranham" after a Gloucestershire village, for the English Hymnal edited by Vaughan Williams. It has repeatedly ranked at the top of polls of favourite carols, even though Rossetti's poem is about cold and poverty rather than cheer.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">17</span><span class="t">A Ceremony of Carols<span class="by">Benjamin Britten, 1942</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>Britten composed it at sea, sailing from America back to wartime Britain on a Swedish cargo ship. The medieval English texts came from an anthology he picked up in Halifax, Nova Scotia. It is written for children's voices and harp, and the harp interlude is the standout moment.</p></div>
+</details>
+
+<details>
+  <summary><span class="n">18</span><span class="t">Coventry Carol<span class="by">Anonymous, 16th century</span></span></summary>
+  <div class="body"><div class="player" data-yt="" data-audio=""></div>
+  <p>This is a lullaby sung by mothers in a medieval mystery play, just before Herod's soldiers kill their sons. The text was copied down in 1534 and the music survives in a later manuscript from 1591. It is the darkest piece on the list, and a reminder that Christmas music has not always been cheerful.</p></div>
+</details>
+
+</main>
+
+<footer>Dates and details compiled for a student project. Recordings belong to their performers and rights holders.</footer>
+
+<script>
+(function () {
+  var items = document.querySelectorAll('#list details');
+
+  function loadPlayer(d) {
+    var box = d.querySelector('.player');
+    if (!box || box.hasChildNodes()) return;
+    var yt = (box.dataset.yt || '').trim();
+    var file = (box.dataset.audio || '').trim();
+    if (file) {
+      var a = document.createElement('audio');
+      a.controls = true; a.preload = 'none'; a.src = file;
+      box.appendChild(a);
+    } else if (yt) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt);
+      f.title = 'Recording: ' + d.querySelector('.t').firstChild.textContent;
+      f.allow = 'encrypted-media; picture-in-picture';
+      f.allowFullscreen = true; f.loading = 'lazy';
+      box.appendChild(f);
+    } else {
+      var p = document.createElement('p');
+      p.className = 'soon'; p.textContent = 'Audio coming soon.';
+      box.appendChild(p);
+    }
+  }
+
+  function unloadPlayer(d) {
+    var box = d.querySelector('.player');
+    if (box) box.innerHTML = '';   // removing the player stops playback
+  }
+
+  items.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) {
+        items.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+        loadPlayer(d);
+      } else {
+        unloadPlayer(d);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
